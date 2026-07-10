@@ -1,0 +1,10 @@
+# קבצי בנייה של רובלוקס (נבנים מקומית, לא נשמרים בריפו)
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# קבצי מערכת
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,5 @@
+# Rokit — מנהל הכלים של רובלוקס (היורש של Aftman/Foreman)
+# מנעל את הגרסה של Rojo כדי שהיא זהה בכל מחשב.
+# התקנה: התקינו Rokit (ראו README) ואז הריצו בתיקייה:  rokit install
+[tools]
+rojo = "rojo-rbx/rojo@7.5.1"
