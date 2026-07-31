@@ -251,9 +251,9 @@ UpdateShopRings = function()
 	end
 	for _, stand in ipairs(shopStands) do
 		if best >= stand.entry.price then
-			stand.ring.Color = Color3.fromRGB(120, 235, 140)
+			stand.ring.Color = Color3.fromRGB(80, 210, 110)
 		else
-			stand.ring.Color = Color3.fromRGB(150, 150, 160)
+			stand.ring.Color = Color3.fromRGB(126, 122, 140)
 		end
 	end
 end

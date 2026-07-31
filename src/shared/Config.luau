@@ -216,7 +216,7 @@ Config.ITEM_SPOTS = {
 Config.LEVELS = {
 	{
 		id = "glam", -- ✨ זוהר ורוד
-		floorColor = Color3.fromRGB(255, 226, 240),
+		floorColor = Color3.fromRGB(236, 176, 208),
 		items = {
 			{ shape = "hat", color = C.lavender },
 			{ shape = "dress", color = C.pink },
@@ -228,7 +228,7 @@ Config.LEVELS = {
 	},
 	{
 		id = "princess", -- 👑 נסיכה
-		floorColor = Color3.fromRGB(238, 232, 255),
+		floorColor = Color3.fromRGB(198, 192, 242),
 		items = {
 			{ shape = "crown", color = C.gold },
 			{ shape = "dress", color = C.skyblue },
@@ -240,7 +240,7 @@ Config.LEVELS = {
 	},
 	{
 		id = "summer", -- 🌞 קיץ
-		floorColor = Color3.fromRGB(255, 244, 214),
+		floorColor = Color3.fromRGB(246, 214, 152),
 		items = {
 			{ shape = "hat", color = C.sun },
 			{ shape = "skirt", color = C.coral },

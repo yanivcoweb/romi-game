@@ -44,15 +44,15 @@ function WorldBuilder.build(parent)
 	spawn.Name = "RomiSpawn"
 	spawn.Size = Vector3.new(6, 1, 6)
 	spawn.Position = Config.WORLD.SpawnPosition
-	spawn.Color = Color3.fromRGB(255, 255, 255)
-	spawn.Material = Enum.Material.Neon
+	spawn.Color = Color3.fromRGB(120, 226, 190) -- ירקרק רך, לא לבן מסנוור
+	spawn.Material = Enum.Material.SmoothPlastic
 	spawn.Anchored = true
 	spawn.Neutral = true
 	spawn.Duration = 0
 	spawn.Parent = parent
 
 	-- מסלול תצוגה (נדלק בסיום התלבושת)
-	local tileColors = { Color3.fromRGB(255, 214, 235), Color3.fromRGB(224, 214, 255) }
+	local tileColors = { Color3.fromRGB(238, 168, 208), Color3.fromRGB(190, 176, 238) }
 	local idx = 0
 	for z = -34, 34, 8 do
 		idx += 1
@@ -66,11 +66,12 @@ function WorldBuilder.build(parent)
 		table.insert(out.runwayTiles, tile)
 	end
 
-	-- קשתות ניאון משני צידי המסלול
+	-- קשתות ניאון משני צידי המסלול.
+	-- חשוב: ניאון בצבע פסטל בהיר נראה כמו לבן מסנוור — לכן הצבעים כאן רוויים.
 	local archColors = {
-		Color3.fromRGB(255, 170, 200),
-		Color3.fromRGB(180, 200, 255),
-		Color3.fromRGB(200, 255, 210),
+		Color3.fromRGB(232, 92, 152),
+		Color3.fromRGB(104, 148, 240),
+		Color3.fromRGB(96, 208, 140),
 	}
 	for i, z in ipairs({ 26, 8, -10, -28 }) do
 		local c = archColors[((i - 1) % #archColors) + 1]
@@ -109,7 +110,7 @@ function WorldBuilder.build(parent)
 		Vector3.new(28, 6.5, -2),
 		Vector3.new(28, 9, -6),
 		Vector3.new(28, 11, -10),
-	}, Color3.fromRGB(190, 225, 255))
+	}, Color3.fromRGB(138, 190, 244))
 	-- אל הפריט ב-(-14, 16, 4)
 	stairs({
 		Vector3.new(-14, 4, 16),
@@ -117,7 +118,7 @@ function WorldBuilder.build(parent)
 		Vector3.new(-14, 10, 9),
 		Vector3.new(-14, 13, 6),
 		Vector3.new(-14, 15, 4),
-	}, Color3.fromRGB(255, 235, 190))
+	}, Color3.fromRGB(244, 202, 116))
 
 	-- פלטפורמות נעות (אתגר קפיצה)
 	local function movingPlatform(startPos, endPos, color, time)
@@ -131,8 +132,8 @@ function WorldBuilder.build(parent)
 		local info = TweenInfo.new(time, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
 		TweenService:Create(plat, info, { Position = endPos }):Play()
 	end
-	movingPlatform(Vector3.new(12, 5, -20), Vector3.new(12, 10, -20), Color3.fromRGB(255, 200, 150), 3)
-	movingPlatform(Vector3.new(-24, 6, -2), Vector3.new(-16, 6, -2), Color3.fromRGB(200, 170, 255), 3.5)
+	movingPlatform(Vector3.new(12, 5, -20), Vector3.new(12, 10, -20), Color3.fromRGB(250, 150, 70), 3)
+	movingPlatform(Vector3.new(-24, 6, -2), Vector3.new(-16, 6, -2), Color3.fromRGB(158, 112, 240), 3.5)
 
 	return out
 end
@@ -150,24 +151,25 @@ function WorldBuilder.buildDressingRoom(parent)
 	createPart({
 		Name = "DressingFloor",
 		Size = Vector3.new(24, 1, 20),
-		Color = Color3.fromRGB(255, 240, 250),
+		Color = Color3.fromRGB(240, 198, 224),
 		Position = origin + Vector3.new(0, 1, 0),
 	}, parent)
 
-	-- מסגרת המראה + זכוכית מחזירת אור
+	-- מסגרת המראה + זכוכית. החזר האור מתון בכוונה — מראה "מבריקה" מדי
+	-- מחזירה את השמיים ומסנוורת.
 	createPart({
 		Name = "MirrorFrame",
 		Size = Vector3.new(16, 15, 1.4),
-		Color = Color3.fromRGB(240, 200, 120),
-		Material = Enum.Material.Neon,
+		Color = Color3.fromRGB(226, 166, 74),
+		Material = Enum.Material.SmoothPlastic,
 		Position = origin + Vector3.new(0, 8.5, -9),
 	}, parent)
 	createPart({
 		Name = "MirrorGlass",
 		Size = Vector3.new(14, 13, 0.6),
-		Color = Color3.fromRGB(226, 240, 255),
+		Color = Color3.fromRGB(150, 186, 220),
 		Material = Enum.Material.Glass,
-		Reflectance = 0.85,
+		Reflectance = 0.4,
 		Position = origin + Vector3.new(0, 8.5, -8.4),
 	}, parent)
 
@@ -176,11 +178,13 @@ function WorldBuilder.buildDressingRoom(parent)
 	local spacing = 3.2
 	local startX = -((n - 1) * spacing) / 2
 	for i, color in ipairs(Config.SWATCHES) do
+		-- המשטח בצבע המדויק שיוחל על התלבושת. פלסטיק ולא ניאון —
+		-- משטח ניאון לבן על הרצפה מסנוור.
 		local pad = createPart({
 			Name = "Swatch_" .. i,
 			Size = Vector3.new(2.8, 0.4, 2.8),
 			Color = color,
-			Material = Enum.Material.Neon,
+			Material = Enum.Material.SmoothPlastic,
 			Position = origin + Vector3.new(startX + (i - 1) * spacing, 1.7, 2),
 		}, parent)
 		table.insert(pads, { pad = pad, color = color })
@@ -201,7 +205,7 @@ function WorldBuilder.buildShop(parent)
 	createPart({
 		Name = "ShopFloor",
 		Size = Vector3.new(26, 1, 20),
-		Color = Color3.fromRGB(250, 240, 255),
+		Color = Color3.fromRGB(224, 206, 242),
 		Position = origin + Vector3.new(0, 1, 0),
 	}, parent)
 
@@ -209,7 +213,7 @@ function WorldBuilder.buildShop(parent)
 	createPart({
 		Name = "ShopRoof",
 		Size = Vector3.new(26, 1.2, 2),
-		Color = Color3.fromRGB(255, 180, 210),
+		Color = Color3.fromRGB(236, 96, 156),
 		Material = Enum.Material.Neon,
 		Position = origin + Vector3.new(0, 12, -9),
 	}, parent)
@@ -217,8 +221,8 @@ function WorldBuilder.buildShop(parent)
 		createPart({
 			Name = "ShopPost",
 			Size = Vector3.new(1, 12, 1),
-			Color = Color3.fromRGB(255, 210, 230),
-			Material = Enum.Material.Neon,
+			Color = Color3.fromRGB(228, 138, 186),
+			Material = Enum.Material.SmoothPlastic,
 			Position = origin + Vector3.new(side, 6.5, -9),
 		}, parent)
 	end
@@ -232,7 +236,7 @@ function WorldBuilder.buildShop(parent)
 		local podium = createPart({
 			Name = "Podium_" .. entry.shape,
 			Size = Vector3.new(5, 3, 5),
-			Color = Color3.fromRGB(235, 225, 245),
+			Color = Color3.fromRGB(206, 190, 228),
 			Position = base + Vector3.new(0, 3, 0),
 		}, parent)
 
@@ -240,7 +244,7 @@ function WorldBuilder.buildShop(parent)
 		local ring = createPart({
 			Name = "Ring",
 			Size = Vector3.new(5.4, 0.3, 5.4),
-			Color = Color3.fromRGB(150, 150, 160),
+			Color = Color3.fromRGB(126, 122, 140),
 			Material = Enum.Material.Neon,
 			Position = base + Vector3.new(0, 4.6, 0),
 		}, parent)
