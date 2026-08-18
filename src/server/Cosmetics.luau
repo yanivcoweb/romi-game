@@ -29,12 +29,54 @@ local function sparkleEmitter(color, rate)
 end
 Cosmetics.sparkleEmitter = sparkleEmitter
 
+-- הפרצוף המקורי של הדמות (Decal בשם "face" על הראש) — מוסתר כשלובשים פרצוף חדש
+local function setFaceHidden(character, hidden)
+	local head = character:FindFirstChild("Head")
+	if not head then
+		return
+	end
+	for _, d in ipairs(head:GetChildren()) do
+		if d:IsA("Decal") then
+			d.Transparency = hidden and 1 or 0
+		end
+	end
+end
+
+-- האם עדיין לבוש על הדמות פריט שמסתיר את הפרצוף?
+local function wearsFaceHider(character)
+	for _, child in ipairs(character:GetChildren()) do
+		local name = child:GetAttribute("RomiCosmetic")
+		local shape = name and Config.SHAPES[name]
+		if shape and shape.hidesFace then
+			return true
+		end
+	end
+	return false
+end
+
 -- מסיר פריט לבוש לפי שם הצורה (כדי שלא יהיו שני כובעים במקביל)
 function Cosmetics.remove(character, shapeName)
 	for _, child in ipairs(character:GetChildren()) do
 		if child:GetAttribute("RomiCosmetic") == shapeName then
 			child:Destroy()
 		end
+	end
+	if not wearsFaceHider(character) then
+		setFaceHidden(character, false)
+	end
+end
+
+-- מסיר את כל הפריטים מקטגוריה מסוימת (למשל: כל השיער) — כדי שיהיה רק אחד
+function Cosmetics.removeCategory(character, category)
+	for _, child in ipairs(character:GetChildren()) do
+		local name = child:GetAttribute("RomiCosmetic")
+		local shape = name and Config.SHAPES[name]
+		if shape and shape.category == category then
+			child:Destroy()
+		end
+	end
+	if not wearsFaceHider(character) then
+		setFaceHidden(character, false)
 	end
 end
 
@@ -53,6 +95,9 @@ function Cosmetics.apply(character, shapeName, color)
 	end
 
 	Cosmetics.remove(character, shapeName)
+	if shape.category then
+		Cosmetics.removeCategory(character, shape.category)
+	end
 
 	local model = Config.buildModel(shapeName, color)
 	model:SetAttribute("RomiCosmetic", shapeName)
@@ -75,6 +120,10 @@ function Cosmetics.apply(character, shapeName, color)
 
 	sparkleEmitter(color, 5).Parent = primary
 	model.Parent = character
+
+	if shape.hidesFace then
+		setFaceHidden(character, true)
+	end
 end
 
 -- מוריד את כל התלבושת
@@ -84,6 +133,7 @@ function Cosmetics.stripAll(character)
 			child:Destroy()
 		end
 	end
+	setFaceHidden(character, false)
 end
 
 -- צובע מחדש את כל התלבושת בצבע אחד, תוך שמירה על הגוונים של כל חלק

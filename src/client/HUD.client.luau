@@ -345,6 +345,24 @@ remote.OnClientEvent:Connect(function(action, a)
 		flashScreen(Color3.fromRGB(255, 120, 120), 0.75, 0.35)
 	elseif action == "recolor" then
 		ping(1.4, 0.5)
+	elseif action == "style" then
+		-- שיער / פרצוף / תלבושת הוחלפו: שני צלילים קצרים + הבזק רך
+		ping(1.2, 0.5)
+		task.delay(0.1, function()
+			ping(1.6, 0.5)
+		end)
+		flashScreen(Color3.fromRGB(255, 240, 220), 0.7, 0.3)
+	elseif action == "reward" then
+		-- פרס מהפארקור: חגיגה גדולה
+		fanfare()
+		flashScreen(Color3.fromRGB(255, 240, 170), 0.5, 0.5)
+		dropConfetti(70)
+	elseif action == "checkpoint" then
+		ping(1.8, 0.45)
+		flashScreen(Color3.fromRGB(150, 230, 255), 0.75, 0.3)
+	elseif action == "teleport" then
+		ping(2.2, 0.5)
+		flashScreen(Color3.fromRGB(150, 230, 255), 0.5, 0.45)
 	elseif action == "win" then
 		celebrate()
 	elseif action == "level" then
